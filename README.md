@@ -5,8 +5,10 @@ Numerical experiments for Section 4 of Piero D’Ancona’s essay *Exploring the
 **[Interactive atlas](explore.html)** · [Methods](METHODS.md) · [Data](data/) · [Results](results/) · [Reproduction instructions](#reproduction)
 
 Download the folder and open `explore.html` in a recent browser. The file also
-works on its own, offline. Choose **Guide** for direct access to the three
-examples in the essay.
+works on its own, offline. It opens on **Joint use**, the map in both
+figures. The three examples above the map take you to the relevant graph
+and proof records. Return to the **Example** tab after following a link.
+Choose **Advanced** to compare projections.
 
 ## What does a map of proofs show?
 
@@ -34,7 +36,10 @@ axis. The split may reflect choices made when formalizing the subject.
 proof of Jacobi’s transformation formula? In the unfiltered comparison it
 is the Fourier transform of the Gaussian. Their proofs share 95 premises.
 After discounting the most frequently used theorems, the only common
-premise is $i^2=-1$.
+premise is $i^2=-1$. The closest proof by cosine similarity is only
+the **977th nearest neighbour** in the two-dimensional **Shared premises**
+map. [Check the rank](results/comparison.txt) using the principal
+coordinates before display scaling.
 [Read the calculation](results/jacobi.txt) or [inspect each premise](results/jacobi-premises.csv).
 
 ## Explore the three maps
@@ -48,8 +53,8 @@ premise is $i^2=-1$.
   or Escape removes the boundary. **Reset** clears all selections.
 - **Theorem** shows Lean’s rendering of a statement. Follow a premise or
   application, or select **All levels** to trace longer chains.
-- The three maps have different vertex sets. The [comparison](results/comparison.txt)
-  uses the 107,949 declarations that occur in all three.
+- The three maps have different vertex sets. The [correlations](results/comparison.txt)
+  use the 107,949 declarations that occur in all three.
 
 ## Reproduction
 

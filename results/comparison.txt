@@ -10,3 +10,7 @@ Spearman correlation, PC2
 [[1.         0.49874207 0.07641143]
  [0.49874207 1.         0.12722006]
  [0.07641143 0.12722006 1.        ]]
+
+Shared premises, Euclidean distance from Jacobi in the PCA plane
+Gaussian rank among 182419 other points: 977
+Rank with the coordinates stored in the viewer: 977

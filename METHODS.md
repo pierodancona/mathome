@@ -118,6 +118,15 @@ both lengths after this removal. The cosines are $95/\sqrt{134\cdot128}$
 and $1/\sqrt{13\cdot11}$. The [table](results/jacobi-premises.csv)
 lists the union of the premises so that a reader can inspect the overlap.
 
+The two-dimensional **Shared premises** projection gives a different
+ordering. [The rank calculation](experiments/analysis.py) uses Euclidean
+distance from Jacobi in the two principal coordinates, before either axis
+is rescaled for the screen. Excluding Jacobi itself, 976 of the other
+182,419 points are strictly closer than the Gaussian. There is no tie.
+The Gaussian ranks 977th both in the supplied coordinates and after
+rounding them to single precision for the viewer. This rank describes
+the projection, and can change if the spectral layout is recomputed.
+
 **Upper semicontinuity.** [The audit](experiments/semicontinuity.py)
 renormalizes the stored eigenvector, checks its residual and ranks its
 squared entries. It searches every proof for pairs inside the leading

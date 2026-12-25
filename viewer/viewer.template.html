@@ -16,13 +16,21 @@
     </svg>
     <h1>A spectral atlas of <em>mathlib</em></h1>
   </div>
-  <div class="meta">v4.37.1 <span>·</span> 277,134 theorems <button id="help">Guide</button></div>
+  <div class="meta"><span id="counts" aria-live="polite"></span> <button id="help">Guide</button></div>
 </header>
 <div id="controls">
-  <label>Graph<select id="graph"><option>Direct dependence</option><option>Lemmas used together</option><option>Proofs using similar lemmas</option></select></label>
-  <label>Projection<select id="view"><option>100 modes · PCA</option><option>First two · asinh</option><option>First two · linear</option><option>Regularized · 16 modes</option></select></label>
+  <label>Graph<select id="graph"><option>Direct dependence</option><option selected>Joint use</option><option>Shared premises</option></select></label>
+  <details id="advanced">
+    <summary>Advanced</summary>
+    <label>Projection<select id="view"><option>100 modes · PCA</option><option>First two · asinh</option><option>First two · linear</option><option>Regularized · 16 modes</option></select></label>
+  </details>
   <div id="finder"><input type="search" id="query" aria-label="Find theorem or module" placeholder="Find a theorem or module…" autocomplete="off" spellcheck="false"><div id="hits" hidden></div></div>
   <button id="reset" title="Restore the view and clear all selections">Reset</button>
+</div>
+<div id="trials" aria-label="Examples from the essay">
+  <button id="jacobi"><strong>Jacobi and the Gaussian</strong><span>What remains of 95 shared premises?</span></button>
+  <button id="semi"><strong>Upper semicontinuity</strong><span>Five theorems dominate the first positive mode.</span></button>
+  <button id="elliptic"><strong>Elliptic curves</strong><span>Why does algebraic geometry split in two?</span></button>
 </div>
 <main>
 <section id="plot">
@@ -45,7 +53,8 @@
   <div id="status"><span id="stat"></span><span id="hint"></span></div>
 </section>
 <aside>
-  <nav><button id="fieldsTab">Fields</button><button id="regionTab">Region</button><button id="theoremTab">Theorem</button></nav>
+  <nav><button id="storyTab" hidden>Example</button><button id="fieldsTab">Fields</button><button id="regionTab">Region</button><button id="theoremTab">Theorem</button></nav>
+  <section id="story" class="panel" hidden></section>
   <section id="fields" class="panel">
     <div class="row"><strong>Overlay fields</strong><button class="link" id="clear">Show all</button></div>
     <div id="keys"></div>
@@ -59,20 +68,21 @@
   <section id="theorem" class="panel" hidden></section>
 </aside>
 </main>
-<footer><span id="caption"></span> <span>Largest component only. Each dot is a theorem. Axis scales are independent.</span></footer>
+<footer><span id="caption"></span> <span>Each dot is a theorem. Axis scales are independent. mathlib v4.37.1.</span></footer>
 <dialog id="guide">
  <button id="close" aria-label="Close guide">×</button>
  <h2>Reading the atlas</h2>
  <p>The coordinates come entirely from the proof graph. Colours are assigned afterwards from mathlib’s source directories. Fields can overlap on the map. A position has no intrinsic mathematical meaning.</p>
+ <h3>Three ways to connect theorems</h3>
+ <p><b>Joint use</b> connects two theorems if a proof cites both. <b>Shared premises</b> connects two proofs if both cite the same theorem. <b>Direct dependence</b> connects two theorems if one proof cites the other theorem.</p>
+ <p>Each map shows the largest connected component of its graph. The essay’s figures use Joint use. The three examples above the map choose their own graph and restore the 100-mode projection. Use the Example tab to return from a theorem. Advanced offers three other projections.</p>
  <h3>Compare fields</h3>
- <p>Select several fields or add a module and all its submodules. More specific selections take precedence when colours overlap. Turn on Contours to see lines enclosing approximately 50% and 85% of each group’s smoothed density in the current window. With no selection they describe the whole cloud. Zooming recomputes these estimates.</p>
+ <p>The opening map highlights category theory in orange. Choose All colours to see every field at once. Select several fields or add a module and all its submodules. More specific selections take precedence when colours overlap. Turn on Contours to see lines enclosing approximately 50% and 85% of each group’s smoothed density in the current window. With no selection they describe the whole cloud. Zooming recomputes these estimates.</p>
  <h3>Inspect a region</h3>
  <p>Drag with Circle or Lasso to survey all points inside a boundary. The region tab lets you restrict the survey to highlighted points. Click Clear region or press Esc to remove the boundary. A new drawing replaces the last. Changing graph or projection clears the boundary.</p>
  <h3>Follow a proof</h3>
  <p>Scroll to zoom, drag when zoomed in and click a point. Zooming all the way out restores the original position. Reset also clears every selection. Search by theorem name or module, even outside the current component. Click any premise or application to follow it. Direct links are distinct retained theorem names in the proof term, excluding the statement. All levels follows these links transitively. These relations are independent of the selected map.</p>
  <p>Statements use Lean’s pretty printer. Implicit arguments may be hidden. A theorem without recorded premises can still use definitions or other excluded declarations.</p>
- <h3>Try the essay’s examples</h3>
- <div id="trials"><button data-find="jacobiTheta₂_functional_equation">Jacobi</button><button data-find="IsOpen.upperSemicontinuous_indicator">Upper semicontinuity</button><button id="elliptic">Elliptic curves</button></div>
 </dialog>
 <dialog id="detail">
   <button id="fold" aria-label="Close statement">×</button>

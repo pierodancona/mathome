@@ -12,6 +12,18 @@ import semicontinuity
 sizes = {"direct": 221776, "together": 134036, "similar": 182420}
 
 
+def projected_rank(names, ids, xy):
+    """Euclidean rank of the Gaussian around Jacobi in the displayed PCA plane."""
+    j, f = (
+        np.flatnonzero(ids == names.index(name)).item()
+        for name in ("jacobiTheta₂_functional_equation", "fourier_gaussian_pi'")
+    )
+    d = np.linalg.norm(xy - xy[j], axis=1)
+    assert np.count_nonzero(d == d[f]) == 1
+    d[j] = np.inf
+    return 1 + np.count_nonzero(d < d[f])
+
+
 def run(dest, frozen=False):
     dest.mkdir(exist_ok=True, parents=True)
     names, mods, _ = load()
@@ -52,6 +64,13 @@ def run(dest, frozen=False):
         xy = z["xy"]
         assert xy.shape == (len(I), 2) and np.isfinite(xy).all()
         maps[I, j] = xy
+        if g == "similar":
+            rank = projected_rank(names, I, xy)
+            # Browser storage rounds to float32. JS arithmetic uses doubles.
+            viewer_rank = projected_rank(names, I, xy.astype("f4").astype(float))
+            if frozen:
+                assert rank == viewer_rank == 977
+            print(f"Gaussian   rank {rank} in the PCA plane, {viewer_rank} in the atlas")
         if g == "together":
             semicontinuity.check(B, names, mods, z, factors, dest)
         del factors
@@ -90,6 +109,12 @@ def run(dest, frozen=False):
             f"Spearman correlation, PC{axis+1}",
             str(spearmanr(maps[common, :, axis]).statistic),
         ]
+    text += [
+        "",
+        "Shared premises, Euclidean distance from Jacobi in the PCA plane",
+        f"Gaussian rank among {sizes['similar'] - 1} other points: {rank}",
+        f"Rank with the coordinates stored in the viewer: {viewer_rank}",
+    ]
     (dest / "comparison.txt").write_text("\n".join(text) + "\n")
     if differences:
         raise ValueError(

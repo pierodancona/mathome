@@ -31,9 +31,10 @@ async function unpack(key){
 }
 async function json(key){return JSON.parse(new TextDecoder().decode(await unpack(key)))}
 let names,dirs,di,Y,pal,lower,dirLow,paths,searchOrder,ids,X,Z,loc,rx,ry,cx,cy,W,H,ratio,
-    graph=0,view=0,mode='pan',zoom=1,ready=false,version=0,tab='fields',
+    graph=1,view=0,mode='pan',zoom=1,ready=false,version=0,tab='fields',
     drag=null,region=null,regionOnly=false,inside=[],pin=-1,historyStack=[],contours=false,
     active=[],slots,groups=[],frame=0,contourTimer,overlayPaths=[],hover=-1;
+let story='', pair, five, category, categoryAnchor, order, multicolour=false;
 const selected=new Set(), extras=new Map();
 const smallContext=$('context');
 const colors=['#ff7048','#51e4c3','#faca5a','#be96ff','#60d8ff','#ff82ca','#b3dc63','#f59356'];
@@ -43,7 +44,7 @@ const xy=(x,y)=>[cx+(x/W-.5)*rx/zoom,cy-(y/H-.5)*ry/zoom];
 const mapToCanvas=([x,y])=>[W*(.5+(x-cx)*zoom/rx),H*(.5-(y-cy)*zoom/ry)];
 function switchTab(name){
   tab=name;
-  for(const s of ['fields','region','theorem']){
+  for(const s of ['fields','region','theorem','story']){
     $(s).hidden=s!==name;press($(s+'Tab'),s===name);
   }
   if(name==='region')regionPanel();
@@ -83,6 +84,19 @@ async function loadGraph(){
     graph=g;view=k;ids=new Uint32Array(a);X=new Float32Array(b,0,ids.length);
     Z=new Float32Array(b,4*ids.length);loc=new Int32Array(names.length).fill(-1);
     ids.forEach((t,i)=>loc[t]=i);
+    $('counts').textContent=fmt(ids.length)+' in largest component · '+fmt(names.length)+' theorems total';
+    // Keep the paint order independent of the order of the fields.
+    order=Uint32Array.from(ids,(_,i)=>i);
+    let seed=42;
+    for(let i=order.length-1;i>0;i--){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const j=Math.floor((i+1)*seed/4294967296);
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    if(graph===1&&view===0){
+      const tail=order.filter(i=>Y[ids[i]]===category).sort((a,b)=>X[b]-X[a]);
+      categoryAnchor=tail[Math.floor(.08*tail.length)];
+    }
     resetCamera();region=null;inside=[];regionOnly=false;ready=true;setMode('pan');
     $('loading').hidden=true;$('caption').textContent=labels[k];
     tally();rebuildGroups();
@@ -101,6 +115,7 @@ function rebuildGroups(){
   for(const t of ids)counts[Y[t]]++;
   $('keys').replaceChildren(...pal.map(([label,color],j)=>
     fieldButton(label,color,counts[j],selected.has(j),()=>{
+      endStory();
       if(selected.has(j))selected.delete(j);else selected.add(j);
       rebuildGroups();
     })));
@@ -115,7 +130,7 @@ function rebuildGroups(){
     groups.push({color:o.color,label:o.path,list:[]});
     dirs.forEach((d,i)=>{if(d===o.path||d.startsWith(o.path+'.'))moduleSlot[i]=j});
     const b=fieldButton(o.path.slice(8),o.color,paths.get(o.path).n,true,()=>{
-      extras.delete(o.path);rebuildGroups();
+      endStory();extras.delete(o.path);rebuildGroups();
     });
     b.title='Remove '+o.path;b.append('×');$('extras').append(b);
   }
@@ -131,8 +146,9 @@ function rebuildGroups(){
     b.querySelector('.number').textContent=fmt(count);
     if(count!==paths.get(modules[j].path).n)b.title+=' · excludes separately coloured submodules';
   }
-  $('clear').disabled=!selected.size&&!extras.size;
-  $('context').disabled=$('clear').disabled;
+  const plain=!selected.size&&!extras.size;
+  $('clear').textContent=plain?(multicolour?'Default colours':'All colours'):'Show all';
+  $('context').disabled=plain;
   for(const b of $('examples').children)press(b,extras.has('Mathlib.'+b.dataset.path));
   if(tab==='region')regionPanel();
   redraw();
@@ -146,6 +162,7 @@ function tally(){
   });
 }
 function togglePath(path){
+  endStory();
   if(extras.has(path))extras.delete(path);
   else{
     const used=new Set([...extras.values()].map(o=>o.color));
@@ -156,6 +173,8 @@ function togglePath(path){
   switchTab('fields');rebuildGroups();
 }
 function clearFields(){
+  endStory();
+  if(!selected.size&&!extras.size)multicolour=!multicolour;
   selected.clear();extras.clear();$('sub').value='';$('suggest').hidden=true;rebuildGroups();
 }
 function matchingPaths(q,n){
@@ -273,6 +292,7 @@ function overlay(){
     });
   }
   ink.restore();
+  drawExamples();
   if(region){
     ink.beginPath();for(const p of region)ink.lineTo(...mapToCanvas(p));ink.closePath();
     ink.fillStyle='#b8e4ff18';ink.fill('evenodd');ink.strokeStyle='#f6fbff';ink.lineWidth=1.5;
@@ -310,14 +330,19 @@ function draw(){
     total++;
     if(slots[i]<0&&smallContext.checked)ctx.fillRect(x-.5,y-.5,1,1);
   }
-  ctx.globalAlpha=contours ? .35 : (focus ? .81 : .60);
-  for(const g of groups){
-    ctx.fillStyle=g.color;
-    for(const i of g.list){
-      const x=ax+bx*X[i],y=ay-by*Z[i];
-      if(x<0||x>W||y<0||y>H)continue;
-      visible++;ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
-    }
+  const coloured=focus||multicolour;
+  ctx.globalAlpha=contours ? .35 : (coloured ? .81 : story ? .26 : .52);
+  ctx.fillStyle='#82b9e8';
+  for(const i of coloured?order:active){
+    if(slots[i]<0)continue;
+    const x=ax+bx*X[i],y=ay-by*Z[i];
+    if(x<0||x>W||y<0||y>H)continue;
+    if(coloured)ctx.fillStyle=groups[slots[i]].color;
+    visible++;ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+  }
+  if(opening()){
+    ctx.globalAlpha=contours ? .42 : .82;ctx.fillStyle=pal[category][1];
+    for(const i of groups[category].list)ctx.fillRect(ax+bx*X[i]-sz/2,ay-by*Z[i]-sz/2,sz,sz);
   }
   ctx.globalAlpha=1;
   $('stat').textContent=(focus?fmt(visible)+' highlighted · ':'')+fmt(total)+' in view / '+fmt(ids.length);
@@ -342,6 +367,11 @@ function zoomAt(s,x=W/2,y=H/2){
 }
 function nearest(x,y){
   let d=100,best=-1;
+  for(const t of story==='jacobi'?pair:story==='semi'?five:[]){
+    const i=loc[t],r=(px(i)-x)**2+(py(i)-y)**2;
+    if(r<d){best=t;d=r}
+  }
+  if(best>=0)return best;
   for(const i of active){
     const r=(px(i)-x)**2+(py(i)-y)**2;
     if(r<d){best=ids[i];d=r}
@@ -572,6 +602,7 @@ cv.onpointercancel=()=>{if(drag)region=drag.previous;setMode('pan')};
 cv.onpointerleave=hideTip;
 function reset(){
   if(!ready)return;
+  endStory();multicolour=false;$('advanced').open=false;
   drag=null;hover=-1;$('tooltip').hidden=true;
   clearTimeout(contourTimer);
   for(const id of ['theorem','region','hits','suggest'])$(id).replaceChildren();
@@ -582,6 +613,12 @@ function reset(){
 }
 async function start(){
   [names,dirs,di,Y,pal]=await json('meta');
+  category=pal.findIndex(([label])=>label==='Category theory');
+  pal[category][1]='#ff835c';
+  pair=['jacobiTheta₂_functional_equation',"fourier_gaussian_pi'"].map(s=>names.indexOf(s));
+  five=['IsOpen.upperSemicontinuous_indicator','IsClosed.upperSemicontinuous_indicator',
+        'UpperSemicontinuous.upperSemicontinuousOn','UpperSemicontinuous.upperSemicontinuousAt',
+        'UpperSemicontinuous.upperSemicontinuousWithinAt'].map(s=>names.indexOf(s));
   lower=names.map(s=>s.toLowerCase());dirLow=dirs.map(s=>s.toLowerCase());
   paths=new Map();
   for(let d of dirs)while(d.includes('.')){
@@ -589,38 +626,214 @@ async function start(){
     d=d.slice(0,d.lastIndexOf('.'));
   }
   searchOrder=names.map((_,j)=>j).sort((a,b)=>names[a].length-names[b].length);
-  for(const name of ['fields','region','theorem'])$(name+'Tab').onclick=()=>switchTab(name);
+  for(const name of ['fields','region','theorem','story'])$(name+'Tab').onclick=()=>switchTab(name);
   for(const m of ['pan','circle','lasso'])$(m).onclick=()=>{setMode(m);if(m!=='pan')switchTab('region')};
   $('contour').onclick=()=>{contours=!contours;press($('contour'),contours);redraw()};
   $('context').onchange=redraw;$('clear').onclick=clearFields;
   $('fit').onclick=()=>{if(ready){fitMap();redraw()}};
   $('clearRegion').onclick=clearRegion;
   $('minus').onclick=()=>zoomAt(1/1.65);$('plus').onclick=()=>zoomAt(1.65);
-  $('reset').onclick=reset;$('graph').onchange=loadGraph;$('view').onchange=loadGraph;
+  $('reset').onclick=reset;
+  $('graph').onchange=$('view').onchange=()=>{
+    $('advanced').open=false;endStory();loadGraph();
+  };
   searchable('query','hits',search);searchable('sub','suggest',suggest);
   for(const b of $('examples').children)b.onclick=()=>togglePath('Mathlib.'+b.dataset.path);
   $('fold').onclick=()=>$('detail').close();
   $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
-  for(const b of document.querySelectorAll('[data-find]'))b.onclick=()=>{
-    $('guide').close();selectTheorem(names.indexOf(b.dataset.find));
-  };
-  $('elliptic').onclick=async()=>{
-    $('guide').close();reset();$('graph').selectedIndex=1;$('view').selectedIndex=0;
-    await loadGraph();
-    extras.set('Mathlib.AlgebraicGeometry',{path:'Mathlib.AlgebraicGeometry',color:'#4bdb9e'});
-    extras.set('Mathlib.AlgebraicGeometry.EllipticCurve',{path:'Mathlib.AlgebraicGeometry.EllipticCurve',color:'#ff844b'});
-    rebuildGroups();$('fields').scrollTop=$('fields').scrollHeight-$('fields').clientHeight>52?$('fields').scrollHeight:0;
-  };
+  for(const b of $('trials').children)b.onclick=()=>openStory(b.id).catch(fail);
   document.addEventListener('pointerdown',e=>{
+    if(!$('advanced').contains(e.target))$('advanced').open=false;
     if(!$('finder').contains(e.target))$('hits').hidden=true;
     if(!$('subfind').contains(e.target))$('suggest').hidden=true;
   });
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||$('guide').open||$('detail').open||e.target.tagName==='INPUT')return;
+    if($('advanced').open){$('advanced').open=false;return}
+    if(tab==='story'){reset();return}
     if(region||mode!=='pan'){clearRegion();return}
     setMode('pan');hideTip();pin=-1;historyStack=[];panelVersion++;overlay();switchTab('fields');
   });
   new ResizeObserver(resize).observe($('plane'));
   resize();switchTab('fields');await loadGraph();
+}
+
+function opening(){
+  return graph===1&&view===0&&!story&&!multicolour&&!selected.size&&!extras.size;
+}
+function drawExamples(){
+  if(!ready)return;
+  ink.save();
+  ink.font='500 '+(W<500?11:13)+'px Avenir, sans-serif';
+  ink.textBaseline='middle';
+  function mark(x,y,dx,dy,label,color,r=6){
+    if(x<0||x>W||y<0||y>H)return;
+    ink.lineWidth=1.4;ink.strokeStyle=color;
+    ink.beginPath();ink.arc(x,y,r,0,Math.PI*2);ink.stroke();
+    if(!label)return;
+    const w=ink.measureText(label).width+14;
+    const a=Math.max(2,Math.min(W-w-2,x+dx-(dx<0?w:0)));
+    const b=Math.max(13,Math.min(H-13,y+dy));
+    ink.lineWidth=1;ink.beginPath();ink.moveTo(x,y);ink.lineTo(dx<0?a+w:a,b);ink.stroke();
+    ink.fillStyle='#0c192bf5';ink.beginPath();ink.roundRect(a,b-11,w,22,5);ink.fill();
+    ink.fillStyle=color;ink.fillText(label,a+7,b);
+  }
+  if(opening()&&zoom===1){
+    const i=loc[five[0]];
+    mark(px(i),py(i),22,19,'Upper semicontinuity','#eaf4ff',9);
+    const x=px(categoryAnchor),y=py(categoryAnchor);
+    mark(x,y,-14,-H*.19,'Category theory',pal[category][1],0);
+  }
+  if(story==='elliptic'){
+    const [x]=mapToCanvas([0,0]);
+    ink.setLineDash([5,5]);ink.strokeStyle='#e2edfbaf';ink.beginPath();
+    ink.moveTo(x,0);ink.lineTo(x,H);ink.stroke();
+    ink.fillStyle='#e2edfb';ink.fillText('0',x+6,15);
+  }
+  if(story==='jacobi'){
+    pair.forEach((t,j)=>{
+      const i=loc[t];
+      mark(px(i),py(i),j?20:-20,j?30:-30,j?'Gaussian':'Jacobi',j?'#ffac72':'#74f3d9');
+    });
+  }
+  if(story==='semi'){
+    if(zoom<80){
+      const i=loc[five[0]];
+      mark(px(i),py(i),25,20,'Five theorems','#8af1dc',10);
+    }else{
+      const offsets=[[26,0],[22,25],[-48,-18],[-38,26],[18,-32]];
+      five.forEach((t,j)=>{
+        const i=loc[t];mark(px(i),py(i),...offsets[j],String(j+1),'#8af1dc',4);
+      });
+    }
+  }
+  ink.restore();
+}
+function magnify(ts){
+  const bounds=a=>{
+    const v=ts.map(t=>a[loc[t]]),l=Math.min(...v),r=Math.max(...v);
+    return [(l+r)/2,r-l];
+  };
+  const [x,dx]=bounds(X),[y,dy]=bounds(Z);
+  cx=x;cy=y;zoom=Math.max(1,Math.min((W<500 ? .34 : .5)*rx/dx,.55*ry/dy));
+  hideTip();redraw();
+}
+function endStory(){
+  if(!story)return;
+  story='';$('storyTab').hidden=true;$('story').replaceChildren();
+  for(const b of $('trials').children)press(b,false);
+  if(tab==='story')switchTab('fields');
+}
+const para=s=>el('p','',s);
+function grid(headers,rows){
+  const table=el('table');
+  for(const [i,values] of [headers,...rows].entries()){
+    const tr=el('tr');
+    values.forEach((value,k)=>{
+      const c=el(i&&k?'td':'th');c.append(value);tr.append(c);
+    });
+    if(!i)table.createTHead().append(tr);
+    else (table.tBodies[0]||table.createTBody()).append(tr);
+  }
+  return table;
+}
+function disclosure(label,...children){
+  const d=el('details');d.append(el('summary','',label),...children);return d;
+}
+function proof(t,label){
+  const b=btn(label,()=>selectTheorem(t),'link');
+  b.title=names[t];return b;
+}
+async function openStory(key){
+  if(!ready)return;
+  reset();
+  $('graph').selectedIndex=key==='jacobi'?2:1;$('view').selectedIndex=0;
+  const loading=loadGraph(),v=version;
+  await loading;
+  if(!ready||version!==v)return;
+  story=key;
+  for(const b of $('trials').children)press(b,b.id===key);
+  $('storyTab').hidden=false;switchTab('story');
+  const p=$('story'),body=el('div');
+  p.replaceChildren(row($(key).querySelector('strong').textContent,btn('Close ×',reset)),body);
+  p.scrollTop=0;body.append(note('Reading the proof index…'));
+  if(key==='elliptic'){
+    for(const [path,color] of [['Mathlib.AlgebraicGeometry','#4bdb9e'],
+        ['Mathlib.AlgebraicGeometry.EllipticCurve','#ff844b']])extras.set(path,{path,color});
+    rebuildGroups();
+  }
+  redraw();
+  // Build into a separate element so a late result cannot overwrite another example.
+  const links=await (linksPromise??=loadLinks());
+  if(v!==version||story!==key)return;
+  body.replaceChildren();
+  if(key==='jacobi')jacobiExample(body,links);
+  if(key==='semi')await semiExample(body,links);
+  if(key==='elliptic')ellipticExample(body,links);
+}
+function jacobiExample(p,[forward,[freq]]){
+  const [j,f]=pair;
+  const a=related(j,forward,false),b=related(f,forward,false);
+  const rare=t=>freq[t+1]-freq[t]<78;
+  const common=a.filter(t=>b.includes(t)).sort((u,v)=>names[u].localeCompare(names[v]));
+  const kept=common.filter(rare);
+  const distance=i=>(X[i]-X[loc[j]])**2+(Z[i]-Z[loc[j]])**2;
+  const d=distance(loc[f]);
+  let closer=0;
+  for(let i=0;i<ids.length;i++)if(i!==loc[j]&&distance(i)<d)closer++;
+  const ordinal=n=>fmt(n)+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+  p.append(para('Which proof is closest to Jacobi’s transformation formula? By cosine similarity of the premise lists, the Gaussian comes first. On the map, it is Jacobi’s '+ordinal(closer+1)+' nearest neighbour.'),
+    note(fmt(closer)+' points are closer in Euclidean distance. We use both principal coordinates before scaling the axes to fit the screen.'),
+    btn('Zoom to the pair',()=>magnify(pair)),row('Inspect the proofs',proof(j,'Jacobi'),proof(f,'Gaussian')));
+  const counts=(label,x,y,z)=>[label,x,y,z,(z/Math.sqrt(x*y)).toFixed(3)];
+  p.append(grid(['Premises','Jacobi','Gaussian','Shared','Cosine'],[
+    counts('All',a.length,b.length,common.length),
+    counts('Filtered',a.filter(rare).length,b.filter(rare).length,kept.length)]),
+    para('Omit the 1,535 results cited in at least 78 proofs. A single shared premise survives.'),
+    proof(kept[0],'i² = −1  ·  '+names[kept[0]]),
+    note('This filter applies only to the comparison. The map stays fixed.'));
+  const dlist=disclosure('Inspect all '+common.length+' shared premises');
+  list(dlist,common,'Filter shared premises');p.append(dlist);
+  const via=a.find(t=>related(t,forward,false).includes(f));
+  p.append(disclosure('How are the proofs connected?',
+    note('Jacobi’s proof uses the following result, whose proof uses the Fourier transform of the Gaussian.'),
+    entry(via)));
+}
+async function semiExample(p,[forward,reverseLinks]){
+  const mode=new Float32Array(await unpack('xy1-2'),0,ids.length);
+  const mass=five.reduce((s,t)=>s+mode[loc[t]]**2,0)/mode.reduce((s,x)=>s+x*x,0);
+  const uses=new Set(five.flatMap(t=>related(t,reverseLinks,false)));
+  const internal=[],crossing=[];
+  for(const t of uses){
+    const premises=related(t,forward,false);
+    if(premises.some(i=>!five.includes(i)))crossing.push(t);
+    else if(premises.length>1)internal.push(t);
+  }
+  const bridge=crossing[0];
+  p.append(para('These five theorems carry '+(100*mass).toFixed(4)+'% of the squared norm of the first positive Laplacian mode. They almost coincide on the full map.'),
+    btn('Zoom to the five',()=>magnify(five)),
+    el('h3','','One proof connects them to the rest'),
+    note('This lemma in the proof of the Vitali–Carathéodory theorem cites one of the five and 65 other results.'),
+    entry(bridge),el('h3','','The five theorems'));
+  five.forEach((t,j)=>{
+    const link=btn('',()=>selectTheorem(t),'entry numbered');
+    link.append(el('span','',String(j+1)),el('span','',names[t]));p.append(link);
+  });
+  p.append(note('Lean generated the six proofs linking the five by duality.'),
+    disclosure('Inspect the six internal proofs',...internal.map(entry)));
+}
+function ellipticExample(p,[forward]){
+  const rows=[groups[1],groups[0]].map(({list,color},j)=>{
+    const label=el('span');label.append(badge(color),j?'Other algebraic geometry':'Elliptic curves');
+    const left=list.filter(i=>X[i]<0).length;
+    const cites=list.filter(i=>related(ids[i],forward,false).some(t=>Y[t]===category)).length;
+    return [label,fmt(left),fmt(list.length-left),fmt(list.length),fmt(cites)];
+  });
+  p.append(para('Most results on elliptic curves lie to the left. Almost all the rest of algebraic geometry lies to the right.'),
+    grid(['','Left','Right','Total'],rows.map(r=>r.slice(0,4))),
+    note('The dashed line marks zero on the first principal axis. It has no mathematical significance of its own.'),
+    el('h3','','A clue in the proofs'),
+    para('Of the '+rows[0][3]+' theorems on elliptic curves, '+(rows[0][4]==='0'?'none':rows[0][4])+' cite a theorem from CategoryTheory directly. Of the other '+rows[1][3]+', '+rows[1][4]+' do.'),
+    para('Does the split reflect two ways of doing algebraic geometry, or the way mathlib’s authors chose to formalize it?'));
 }
 start().catch(fail);

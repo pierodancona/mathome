@@ -10,7 +10,7 @@ button:hover,select:hover{background:#1d3046;color:white;border-color:#587692}
 button:focus-visible,input:focus,select:focus{outline:2px solid #5ec4d0;outline-offset:1px}
 button:disabled{opacity:.48;cursor:default}
 button[aria-pressed=true]{color:var(--accent);background:#193840;border-color:#38646c}
-header,.brand,.meta,#controls,.tools,.group,.row,#status,nav,.check,.zoom,#examples,#trials{display:flex;align-items:center;gap:10px}
+header,.brand,.meta,#controls,.tools,.group,.row,#status,nav,.check,.zoom,#examples{display:flex;align-items:center;gap:10px}
 header,.row,#status{justify-content:space-between}
 header{height:80px;border-bottom:1px solid var(--rule)}
 h1{font-size:clamp(22px,2.1vw,32px);font-weight:500;letter-spacing:-.8px;margin:0}
@@ -26,7 +26,7 @@ select{font-size:14px;color:var(--ink)}
 #hits,#suggest{z-index:9;background:#152337;border:1px solid #38516e;box-shadow:0 10px 32px #0008;border-radius:7px;overflow:auto;padding:5px;max-height:340px}
 #hits{position:absolute;top:44px;right:0;width:max(100%,385px)}
 #suggest{margin-top:5px;max-height:190px}
-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,420px);gap:16px;height:clamp(580px,calc(100dvh - 211px),1160px)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,420px);gap:16px;height:clamp(510px,calc(100dvh - 284px),1160px)}
 aside,#plot{border-radius:11px;background:var(--surface);border:1px solid var(--rule);min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .tools{flex-wrap:wrap;padding:11px 14px;gap:9px;border-bottom:1px solid var(--rule)}
 .tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;padding:6px 10px;height:32px}
@@ -65,8 +65,8 @@ strong,h3{font-weight:600}
 .number{margin-left:auto;color:#b5c6db;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
 .field .number{padding-left:6px}
 #subfind{margin-top:8px}
-#examples,#trials{flex-wrap:wrap;gap:6px;margin:10px 0}
-#examples button,#trials button{font-size:12px;padding:5px 7px}
+#examples{flex-wrap:wrap;gap:6px;margin:10px 0}
+#examples button{font-size:12px;padding:5px 7px}
 .check{margin:13px 0;cursor:pointer;gap:7px}
 input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);margin:0}
 .entry{display:block;font:12px/1.5 var(--mono);padding:8px 6px;word-break:break-word}
@@ -88,7 +88,7 @@ dialog::backdrop{background:#030712b8}
 #fullType{max-height:68vh;font-size:15px}
 #close,#fold{float:right;padding:0 9px;font-size:22px}
 @media(min-width:1550px){.field{min-height:34px;font-size:14px}}
-@media(max-height:880px){header{height:64px}#controls{margin:12px 0}main{height:max(546px,calc(100dvh - 180px))}.field{min-height:25px;padding:3px 6px}.panel{padding:10px 12px}.rule{margin-top:8px;padding-top:8px}}
+@media(max-height:880px){header{height:64px}#controls{margin:12px 0}main{height:max(460px,calc(100dvh - 253px))}.field{min-height:25px;padding:3px 6px}.panel{padding:10px 12px}.rule{margin-top:8px;padding-top:8px}}
 @media(max-width:1110px){#controls label{font-size:0;gap:0}.tools button{padding:6px 8px}#controls{gap:8px}#hint{font-size:12px}}
 @media(max-width:920px){main{grid-template-columns:1fr;height:auto}#plot{height:max(455px,62dvh)}.panel{max-height:70dvh}#controls{flex-wrap:wrap}#finder{min-width:230px}#hits{width:100%;left:0}.meta{font-size:0;gap:0}.meta button{font-size:13px}.tools{padding:8px}.brand{gap:4px}.brand svg{width:30px}.tools svg{display:none}#keys{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:600px){body{padding:0 9px 16px}.tools{gap:5px}.tools button{font-size:12px;padding:4px 6px}.zoom button:not(#fit){width:24px}#controls label{flex:1;min-width:45%}select{font-size:13px;padding:6px}#status{font-size:12px}#keys{display:block}#hint{display:none}h1{font-size:19px}.meta button{margin:0;padding:5px 8px}.field{min-height:30px}}
@@ -96,3 +96,47 @@ dialog::backdrop{background:#030712b8}
 #fields .row:first-child{position:sticky;top:-13px;z-index:1;background:var(--surface);padding:5px 0;margin-top:-5px}
 @media(max-height:880px){#fields .row:first-child{top:-10px}}
 @media(max-width:600px){#controls label{min-width:100%}#finder{min-width:150px}}
+
+/* The essay's examples stay visible while the reader follows proof links. */
+#trials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}
+#trials button{padding:9px 14px;text-align:left;background:transparent;font-size:14px;height:100%;border-color:var(--rule)}
+#trials button:hover,#trials button[aria-pressed=true]{border-color:#38646c;background:#142b36}
+#trials strong{display:block;color:var(--accent);font-weight:500}
+#trials span{display:block;color:#b8c9de;font-size:13px;margin-top:3px}
+#advanced{position:relative}
+summary{cursor:pointer;color:var(--accent);font-size:13px}
+#advanced summary{padding:8px;color:#c0d3e8}
+#advanced label{position:absolute;top:41px;left:0;z-index:10;background:#152337;padding:15px;box-shadow:0 8px 26px #0008;border:1px solid #38516e;border-radius:8px;font-size:13px;gap:8px}
+#view{width:205px}
+nav button{padding:7px 3px;font-size:13px}
+#story h2{font-size:18px;margin:0}
+#story p{font-size:14px;color:#d9e5f4;line-height:1.47;margin:11px 0}
+#story .row{flex-wrap:wrap}
+#story .entry{color:#b4e7f6}
+#story .link{text-align:left;padding-left:0}
+#story table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+#story th,#story td{padding:5px 2px;text-align:right;border-bottom:1px solid var(--rule)}
+#story th:first-child{text-align:left;font-weight:400}
+#story thead{color:var(--soft)}
+#story .dot{display:inline-block;margin-right:6px}
+#story details{margin-top:12px}
+#story summary{padding:4px 0 7px}
+#story .numbered{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;gap:3px}
+#story .numbered span:first-child{color:var(--accent)}
+@media(max-width:1110px){#story table{font-size:12px}}
+@media(max-width:360px){#story table{font-size:11px}#trials button{overflow-wrap:anywhere}}
+@media(max-height:880px){#trials{margin-bottom:12px}#trials button{padding:7px 12px}}
+@media(max-width:1110px){#trials span{font-size:12px}}
+@media(max-width:920px){
+  header{position:relative;height:82px;padding-bottom:22px}
+  #counts{position:absolute;left:0;bottom:7px;font-size:12px}
+  #trials button{font-size:13px;padding:7px 8px}
+  #story{max-height:none}
+}
+@media(max-width:600px){
+  #controls{margin:8px 0}#controls>label{min-width:45%}#finder{min-width:64%}
+  #advanced label{left:auto;right:0;flex-direction:column;align-items:flex-start}
+  #trials{gap:4px;margin-bottom:8px}#trials button{font-size:12px;padding:6px}
+  #trials span{font-size:11px}#plot{height:max(345px,47dvh)}
+  #counts{font-size:11px}
+}
