@@ -67,7 +67,7 @@ $$
 The first positive eigenvalue is the minimum of
 
 $$
-\sum_{i<j} W_{ij}|f_i-f_j|^2
+\sum_{i \lt j} W_{ij}|f_i-f_j|^2
 \quad\text{subject to}\quad
 \sum_i d_i f_i=0,\qquad \sum_i d_i f_i^2=1.
 $$
