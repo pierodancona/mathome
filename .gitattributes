@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.csv -text
+*.npz -text
+*.gz -text
+*.png -text
+*.pdf -text
+explore.html -text -diff

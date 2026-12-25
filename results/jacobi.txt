@@ -1,0 +1,16 @@
+Target                jacobiTheta₂_functional_equation
+Unique nearest proof  fourier_gaussian_pi'
+Intermediate result   Complex.tsum_exp_neg_quadratic
+Joint uses            0
+
+Direct applications of the target
+  jacobiTheta_S_smul  (Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable)
+  jacobiTheta₂'_functional_equation  (Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable)
+  HurwitzZeta.evenKernel_functional_equation  (Mathlib.NumberTheory.LSeries.HurwitzZetaEven)
+
+                         Jacobi   Gaussian   Shared   Cosine
+All premises                134        128       95   0.725381076
+After filtering              13         11        1   0.083624201
+
+The filter omits 1,535 of 151,270 cited names (frequency >= 78).
+Only Complex.I_sq survives in the intersection. See jacobi-premises.csv.

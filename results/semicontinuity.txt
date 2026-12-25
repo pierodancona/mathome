@@ -1,0 +1,29 @@
+First positive eigenvalue  0.002501989301
+Residual of stored mode    5e-08
+Squared mass on five       99.9956882852%
+
+0.2512445994  IsOpen.upperSemicontinuous_indicator
+0.2487344402  IsClosed.upperSemicontinuous_indicator
+0.1666592811  UpperSemicontinuous.upperSemicontinuousOn
+0.1666592811  UpperSemicontinuous.upperSemicontinuousAt
+0.1666592811  UpperSemicontinuous.upperSemicontinuousWithinAt
+
+Internal edges and the proofs that generate them
+IsClosed.upperSemicontinuousWithinAt_indicator
+  UpperSemicontinuous.upperSemicontinuousWithinAt  +  IsClosed.upperSemicontinuous_indicator
+IsOpen.upperSemicontinuousWithinAt_indicator
+  UpperSemicontinuous.upperSemicontinuousWithinAt  +  IsOpen.upperSemicontinuous_indicator
+IsOpen.upperSemicontinuousOn_indicator
+  IsOpen.upperSemicontinuous_indicator  +  UpperSemicontinuous.upperSemicontinuousOn
+IsClosed.upperSemicontinuousAt_indicator
+  IsClosed.upperSemicontinuous_indicator  +  UpperSemicontinuous.upperSemicontinuousAt
+IsOpen.upperSemicontinuousAt_indicator
+  IsOpen.upperSemicontinuous_indicator  +  UpperSemicontinuous.upperSemicontinuousAt
+IsClosed.upperSemicontinuousOn_indicator
+  IsClosed.upperSemicontinuous_indicator  +  UpperSemicontinuous.upperSemicontinuousOn
+
+Only proof crossing the boundary
+MeasureTheory.SimpleFunc.exists_upperSemicontinuous_le_lintegral_le
+Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
+1 premise inside, 65 outside.
+For the source of the six dual proofs, see METHODS.md.

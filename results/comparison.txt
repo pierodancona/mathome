@@ -1,0 +1,12 @@
+107949 common declarations
+Order: direct, together, similar
+
+Spearman correlation, PC1
+[[1.         0.74819738 0.68099181]
+ [0.74819738 1.         0.48980576]
+ [0.68099181 0.48980576 1.        ]]
+
+Spearman correlation, PC2
+[[1.         0.49874207 0.07641143]
+ [0.49874207 1.         0.12722006]
+ [0.07641143 0.12722006 1.        ]]
