@@ -148,6 +148,7 @@ footer .byline{white-space:nowrap;margin-left:10px}
 #licences form button{font-size:22px;padding:0 9px}
 #licences summary{padding:4px 0}
 #licences pre{font-size:12px;line-height:1.55}
+#citation a{color:var(--accent);overflow-wrap:anywhere;text-underline-offset:3px}
 #citation{padding:9px 13px;border-left:2px solid var(--accent);color:var(--ink);background:#0b1524;user-select:all}
 @media(max-width:920px){footer .byline{display:block;margin:4px 0 0}}
 @media(max-width:400px){#licences{padding:12px 15px}footer .byline{white-space:normal}}

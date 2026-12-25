@@ -15,6 +15,7 @@ Choose **Advanced** to compare projections.
 If you use the atlas, code or results in your research, please cite
 
 > Piero D’Ancona. *A spectral atlas of mathlib* (2026).
+> [Zenodo DOI 10.5281/zenodo.25639898](https://doi.org/10.5281/zenodo.25639898) (reserved).
 
 See [CITATION.cff](CITATION.cff) for citation metadata. If you discuss the
 essay, please also cite Piero D’Ancona, *Exploring the Mathome*.

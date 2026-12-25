@@ -155,6 +155,7 @@ footer .byline{white-space:nowrap;margin-left:10px}
 #licences form button{font-size:22px;padding:0 9px}
 #licences summary{padding:4px 0}
 #licences pre{font-size:12px;line-height:1.55}
+#citation a{color:var(--accent);overflow-wrap:anywhere;text-underline-offset:3px}
 #citation{padding:9px 13px;border-left:2px solid var(--accent);color:var(--ink);background:#0b1524;user-select:all}
 @media(max-width:920px){footer .byline{display:block;margin:4px 0 0}}
 @media(max-width:400px){#licences{padding:12px 15px}footer .byline{white-space:normal}}
@@ -227,11 +228,13 @@ footer .byline{white-space:nowrap;margin-left:10px}
   <form method="dialog"><button aria-label="Close citation and licences">×</button></form>
   <h2 id="licenceTitle">Citation and licences</h2>
   <p>If you use the atlas, code or results in your research, please cite</p>
-  <p id="citation">Piero D’Ancona. A spectral atlas of mathlib (2026).</p>
+  <p id="citation">Piero D’Ancona. A spectral atlas of mathlib (2026).<br><a href="https://doi.org/10.5281/zenodo.25639898">https://doi.org/10.5281/zenodo.25639898</a></p>
+  <p class="note">The DOI is reserved and will become active when the Zenodo record is published.</p>
   <p>This atlas accompanies Section 4 of Piero D’Ancona’s <em>Exploring the Mathome</em>. These licences do not cover the text of the essay.</p>
   <h3>Code and source material</h3>
   <p>The original code and the material extracted from mathlib are available under Apache 2.0. The theorem statements were reformatted for this viewer.</p>
   <details><summary>Attribution notices</summary><pre id="noticeText">Piero D’Ancona. A spectral atlas of mathlib (2026).
+https://doi.org/10.5281/zenodo.25639898
 Companion software and experiments for Exploring the Mathome.
 
 The Lean Mathematical Library (mathlib) is the work of the mathlib

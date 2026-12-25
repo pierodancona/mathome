@@ -80,6 +80,7 @@ def build():
     notice = (root / "NOTICE").read_text(encoding="utf-8")
     for key, text in {
         "CITATION": notice.splitlines()[0],
+        "DOI_URL": notice.splitlines()[1],
         "NOTICE": notice,
         "APACHE": (root / "LICENSE").read_text(encoding="utf-8"),
         "CCBY": (root / "LICENSE-CC-BY-4.0.txt").read_text(encoding="utf-8"),

@@ -29,6 +29,9 @@ const assert=require('node:assert/strict');
     const credits=page.locator('#licences');
     assert(await credits.isVisible());
     assert.match(await page.locator('#citation').textContent(),/Piero D’Ancona.*spectral atlas of mathlib/);
+    const doi=await page.locator('#citation a').getAttribute('href');
+    assert.match(doi,/^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
+    assert.equal(await page.locator('#citation a').textContent(),doi);
     await shot('credits');
     for(const id of ['noticeText','apacheText','ccText']){
       const text=page.locator('#'+id);

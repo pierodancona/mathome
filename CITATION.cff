@@ -4,6 +4,7 @@ message: >-
   Piero D’Ancona. A spectral atlas of mathlib (2026).
   Please also cite Exploring the Mathome when discussing the essay.
 type: software
+doi: "10.5281/zenodo.25639898"
 title: "A spectral atlas of mathlib"
 authors:
   - family-names: "D'Ancona"

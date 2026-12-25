@@ -20,7 +20,13 @@ def audit():
     for name in ("NOTICE", "LICENSE", "LICENSE-CC-BY-4.0.txt"):
         text = (root / name).read_text(encoding="utf-8")
         assert escape(text, quote=False).encode() in page, name
-    print("Credits    attribution and both offline licences checked")
+    doi = next(line for line in (root / "CITATION.cff").read_text().splitlines()
+               if line.startswith("doi: ")).split('"')[1]
+    url = "https://doi.org/" + doi
+    assert (root / "NOTICE").read_text().splitlines()[1] == url
+    assert f'<a href="{url}">{url}</a>'.encode() in page
+    assert url in (root / "README.md").read_text()
+    print("Credits    DOI, attribution and both offline licences checked")
 
     def block(key):
         marker = b'id="bin-' + key.encode() + b'">'
