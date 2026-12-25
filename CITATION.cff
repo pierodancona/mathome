@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: >-
+  If you use the atlas, its code or its results in your research, please cite
+  Piero D’Ancona. A spectral atlas of mathlib (2026).
+  Please also cite Exploring the Mathome when discussing the essay.
+type: software
+title: "A spectral atlas of mathlib"
+authors:
+  - family-names: "D'Ancona"
+    given-names: "Piero"
+abstract: >-
+  Interactive spectral maps of mathlib and reproducible experiments
+  accompanying Section 4 of Piero D’Ancona’s Exploring the Mathome.

@@ -1,4 +1,5 @@
 """Verify every record of the standalone viewer against the numerical data."""
+from html import escape
 import base64
 import gzip
 import json
@@ -13,6 +14,13 @@ from subjects import load
 
 def audit():
     page = Path("explore.html").read_bytes()
+
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "LICENSE").read_bytes() == (root / "LICENSE.mathlib").read_bytes()
+    for name in ("NOTICE", "LICENSE", "LICENSE-CC-BY-4.0.txt"):
+        text = (root / name).read_text(encoding="utf-8")
+        assert escape(text, quote=False).encode() in page, name
+    print("Credits    attribution and both offline licences checked")
 
     def block(key):
         marker = b'id="bin-' + key.encode() + b'">'

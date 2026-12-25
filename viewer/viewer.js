@@ -639,6 +639,11 @@ async function start(){
   };
   searchable('query','hits',search);searchable('sub','suggest',suggest);
   for(const b of $('examples').children)b.onclick=()=>togglePath('Mathlib.'+b.dataset.path);
+  $('credits').onclick=()=>{
+    const d=$('licences');
+    d.querySelectorAll('details').forEach(section=>section.open=false);
+    d.showModal();d.scrollTop=0;
+  };
   $('fold').onclick=()=>$('detail').close();
   $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
   for(const b of $('trials').children)b.onclick=()=>openStory(b.id).catch(fail);
@@ -648,7 +653,7 @@ async function start(){
     if(!$('subfind').contains(e.target))$('suggest').hidden=true;
   });
   document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||$('guide').open||$('detail').open||e.target.tagName==='INPUT')return;
+    if(e.key!=='Escape'||$('guide').open||$('detail').open||$('licences').open||e.target.tagName==='INPUT')return;
     if($('advanced').open){$('advanced').open=false;return}
     if(tab==='story'){reset();return}
     if(region||mode!=='pan'){clearRegion();return}

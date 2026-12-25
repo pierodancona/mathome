@@ -1,0 +1,8 @@
+Piero D’Ancona. A spectral atlas of mathlib (2026).
+Companion software and experiments for Exploring the Mathome.
+
+The Lean Mathematical Library (mathlib) is the work of the mathlib
+contributors and is distributed under the Apache License, Version 2.0.
+Source revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf (v4.37.1).
+The atlas extracts theorem names and proof references and reformats,
+indexes and compresses the theorem statements for offline use.

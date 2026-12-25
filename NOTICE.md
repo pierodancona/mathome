@@ -1,6 +1,6 @@
 # Provenance and attribution
 
-This is a local companion to *Exploring the Mathome* by Piero D’Ancona.
+This is a companion to *Exploring the Mathome* by Piero D’Ancona.
 It contains the experiments reported in Section 4 and the interactive atlas.
 
 ## Source data
@@ -22,7 +22,34 @@ checking the numerical results. The source folders supply the subject
 labels. No language model classifies the theorems or places the points
 on the maps.
 
-## Local draft
+## Attribution and scope
 
-No public licence has yet been selected for the new code, documentation
-or illustrations. The bundled upstream licence concerns mathlib.
+Piero D’Ancona. *A spectral atlas of mathlib* (2026).
+
+Please cite the atlas in research that uses the software or results.
+See [CITATION.cff](CITATION.cff). This request adds no licence condition.
+
+- **Apache License 2.0** covers the original Lean, Python, HTML, CSS and
+  JavaScript code, including the viewer code embedded in `explore.html`.
+  See [LICENSE](LICENSE) and [NOTICE](NOTICE). When distributing derivative
+  works, retain the applicable attribution notices as specified in section
+  4 of the licence.
+- **Creative Commons Attribution 4.0 International** covers the original
+  documentation, figures and numerical results, including the computed
+  graphs, spectral coordinates, tables and reports, to the extent protected.
+  See the [licence text](LICENSE-CC-BY-4.0.txt). When sharing this material,
+  credit Piero D’Ancona, identify the licence and indicate any changes.
+  A suggested credit for an unmodified figure or dataset is
+
+  > Piero D’Ancona, *A spectral atlas of mathlib* (2026),
+  > [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- **Upstream material** in the theorem index, proof incidence matrix,
+  statements, reports and viewer retains the applicable mathlib terms.
+  See [LICENSE.mathlib](LICENSE.mathlib). Third-party software and
+  dependencies retain their respective licences.
+- **The essay** *Exploring the Mathome* is separate. Neither grant covers
+  its text. Figures released here remain available under CC BY 4.0.
+
+These grants are non-exclusive and apply only to rights the licensor
+can grant. Copyright remains with the respective rights holders.

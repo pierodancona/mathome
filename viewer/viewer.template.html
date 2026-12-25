@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Piero D’Ancona">
 <title>A spectral atlas of mathlib</title>
 <style>@@CSS@@</style>
 </head>
@@ -68,7 +69,22 @@
   <section id="theorem" class="panel" hidden></section>
 </aside>
 </main>
-<footer><span id="caption"></span> <span>Each dot is a theorem. Axis scales are independent. mathlib v4.37.1.</span></footer>
+<footer><span id="caption"></span> <span>Each dot is a theorem. Axis scales are independent. mathlib v4.37.1.</span> <span class="byline">Piero D’Ancona · <button class="link" id="credits" aria-haspopup="dialog">Citation and licences</button></span></footer>
+<dialog id="licences" aria-labelledby="licenceTitle">
+  <form method="dialog"><button aria-label="Close citation and licences">×</button></form>
+  <h2 id="licenceTitle">Citation and licences</h2>
+  <p>If you use the atlas, code or results in your research, please cite</p>
+  <p id="citation">@@CITATION@@</p>
+  <p>This atlas accompanies Section 4 of Piero D’Ancona’s <em>Exploring the Mathome</em>. These licences do not cover the text of the essay.</p>
+  <h3>Code and source material</h3>
+  <p>The original code and the material extracted from mathlib are available under Apache 2.0. The theorem statements were reformatted for this viewer.</p>
+  <details><summary>Attribution notices</summary><pre id="noticeText">@@NOTICE@@</pre></details>
+  <details><summary>Apache License 2.0</summary><pre id="apacheText">@@APACHE@@</pre></details>
+  <h3>Figures, documentation and results</h3>
+  <p>The original figures, documentation and numerical results, including the coordinates, are available under CC BY 4.0. When sharing them, credit Piero D’Ancona, identify the licence and indicate any changes.</p>
+  <details><summary>Creative Commons Attribution 4.0 International</summary><pre id="ccText">@@CCBY@@</pre></details>
+  <p class="note">The Lean Mathematical Library (mathlib) is the work of the mathlib contributors. Copyright remains with the respective rights holders.</p>
+</dialog>
 <dialog id="guide">
  <button id="close" aria-label="Close guide">×</button>
  <h2>Reading the atlas</h2>

@@ -140,3 +140,14 @@ nav button{padding:7px 3px;font-size:13px}
   #trials span{font-size:11px}#plot{height:max(345px,47dvh)}
   #counts{font-size:11px}
 }
+
+footer .byline{white-space:nowrap;margin-left:10px}
+#credits{padding:0 2px}
+#licences{width:min(660px,94vw);max-height:88dvh}
+#licences form{float:right}
+#licences form button{font-size:22px;padding:0 9px}
+#licences summary{padding:4px 0}
+#licences pre{font-size:12px;line-height:1.55}
+#citation{padding:9px 13px;border-left:2px solid var(--accent);color:var(--ink);background:#0b1524;user-select:all}
+@media(max-width:920px){footer .byline{display:block;margin:4px 0 0}}
+@media(max-width:400px){#licences{padding:12px 15px}footer .byline{white-space:normal}}

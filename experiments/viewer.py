@@ -1,5 +1,6 @@
 """Build the standalone atlas. All data stay local, including theorem types."""
 
+from html import escape
 import base64, json, os, gzip, sys
 from pathlib import Path
 import numpy as np
@@ -74,6 +75,16 @@ def build():
     template = (ASSETS / "viewer.template.html").read_text()
     template = template.replace("@@CSS@@", (ASSETS / "viewer.css").read_text())
     template = template.replace("@@JS@@", (ASSETS / "viewer.js").read_text())
+    # Include the terms in the HTML itself so that a single file can travel offline.
+    root = SOURCE
+    notice = (root / "NOTICE").read_text(encoding="utf-8")
+    for key, text in {
+        "CITATION": notice.splitlines()[0],
+        "NOTICE": notice,
+        "APACHE": (root / "LICENSE").read_text(encoding="utf-8"),
+        "CCBY": (root / "LICENSE-CC-BY-4.0.txt").read_text(encoding="utf-8"),
+    }.items():
+        template = template.replace("@@" + key + "@@", escape(text, quote=False))
     head, tail = template.split("@@DATA@@")
     dest = Path("explore.html")
     pending = dest.with_suffix(".tmp")

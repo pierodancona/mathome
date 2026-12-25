@@ -25,6 +25,20 @@ const assert=require('node:assert/strict');
     await wait('ready && !frame && ids.length === 134036 && graph===1 && view===0 && opening()');
     assert.equal(await page.locator('#keys button').count(),12);
     await shot('home');
+    await click('#credits');
+    const credits=page.locator('#licences');
+    assert(await credits.isVisible());
+    assert.match(await page.locator('#citation').textContent(),/Piero D’Ancona.*spectral atlas of mathlib/);
+    await shot('credits');
+    for(const id of ['noticeText','apacheText','ccText']){
+      const text=page.locator('#'+id);
+      await text.locator('..').locator('summary').click();
+      assert(await text.isVisible());
+      assert((await text.textContent()).length>(id==='noticeText'?200:10000));
+    }
+    await page.keyboard.press('Escape');
+    assert(await credits.isHidden());
+    await page.evaluate(()=>window.scrollTo(0,0));
     await click('#clear');await wait('multicolour && !frame');
     await click('#clear');await wait('opening() && !frame');
     const camera=()=>page.evaluate(()=>[cx,cy,zoom]);
@@ -150,6 +164,11 @@ const assert=require('node:assert/strict');
     await click('#jacobi');await wait('tab==="story" && document.querySelector("#story table") && !frame');
     await shot('mobileJacobi');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && $('story').scrollWidth<=$('story').clientWidth));
+    await click('#credits');
+    assert(await credits.isVisible());
+    assert(await credits.evaluate(d=>d.scrollWidth<=d.clientWidth));
+    await click('#licences form button');
+    assert(await credits.isHidden());
     assert.deepEqual(errors,[]);
     console.log('Offline atlas verified. Three guided examples, all 12 views, overlays, contours, circle, lasso, zoom, theorem lookup and proof links.');
   }finally{await browser.close()}

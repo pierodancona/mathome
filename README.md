@@ -10,6 +10,26 @@ figures. The three examples above the map take you to the relevant graph
 and proof records. Return to the **Example** tab after following a link.
 Choose **Advanced** to compare projections.
 
+## How to cite
+
+If you use the atlas, code or results in your research, please cite
+
+> Piero D’Ancona. *A spectral atlas of mathlib* (2026).
+
+See [CITATION.cff](CITATION.cff) for citation metadata. If you discuss the
+essay, please also cite Piero D’Ancona, *Exploring the Mathome*.
+
+## Licences
+
+- The original code, including the viewer, uses [Apache 2.0](LICENSE).
+- Original figures, documentation, coordinates and numerical results use
+  [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Credit Piero D’Ancona.
+- Material extracted from mathlib retains its [upstream licence](LICENSE.mathlib).
+- The essay is separate and is outside these grants.
+
+See [attribution notices](NOTICE) and [scope and provenance](NOTICE.md).
+The standalone atlas includes both licence texts under **Citation and licences**.
+
 ## What does a map of proofs show?
 
 Each point represents one theorem declaration. Positions depend entirely on
