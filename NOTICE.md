@@ -28,7 +28,7 @@ on the maps.
 ## Attribution and scope
 
 Piero D’Ancona. *A spectral atlas of mathlib* (2026).
-[Zenodo DOI 10.5281/zenodo.25639898](https://doi.org/10.5281/zenodo.25639898) (reserved).
+[Zenodo DOI 10.5281/zenodo.25639898](https://doi.org/10.5281/zenodo.25639898).
 
 Please cite the atlas in research that uses the software or results.
 See [CITATION.cff](CITATION.cff). This request adds no licence condition.
