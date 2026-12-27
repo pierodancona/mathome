@@ -2,13 +2,20 @@
 
 Numerical experiments for Section 4 of Piero D’Ancona’s essay *Exploring the Mathome*.
 
-**[Interactive atlas](explore.html)** · [Methods](METHODS.md) · [Data](data/) · [Results](results/) · [Reproduction instructions](#reproduction)
+**[Interactive atlas](https://pierodancona.github.io/mathome/explore.html)** · [Methods](METHODS.md) · [Data](data/) · [Results](results/) · [Reproduction instructions](#reproduction)
 
-Download the folder and open `explore.html` in a recent browser. The file also
-works on its own, offline. It opens on **Joint use**, the map in both
+Open the atlas online or download [`explore.html`](explore.html) and open it
+in a recent browser to work offline. It opens on **Joint use**, the map in both
 figures. The three examples above the map take you to the relevant graph
 and proof records. Return to the **Example** tab after following a link.
 Choose **Advanced** to compare projections.
+
+## Development
+
+The project was conceived and directed by Piero D’Ancona. All
+programming, data extraction, numerical computations and development of
+the interactive atlas were carried out by OpenAI Codex. The experiments
+were designed and their results interpreted in dialogue with Codex.
 
 ## How to cite
 

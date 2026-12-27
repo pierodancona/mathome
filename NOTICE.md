@@ -14,11 +14,14 @@ extracted from this revision. The statement text in the viewer was
 pretty-printed, indexed and compressed. The graphs, coordinates and
 illustrations were computed for these experiments.
 
-## Computational assistance
+## Development
 
-OpenAI Codex assisted in designing and implementing the experiments,
-writing the Lean and Python code, building the interactive atlas and
-checking the numerical results. The source folders supply the subject
+The project was conceived and directed by Piero D’Ancona. All
+programming, data extraction, numerical computations and development of
+the interactive atlas were carried out by OpenAI Codex. The experiments
+were designed and their results interpreted in dialogue with Codex.
+
+The source folders supply the subject
 labels. No language model classifies the theorems or places the points
 on the maps.
 

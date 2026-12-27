@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring the Mathome · Piero D’Ancona</title>
+<meta name="author" content="Piero D’Ancona">
+<meta name="description" content="An interactive spectral atlas of the proofs in mathlib, with code, data and three worked examples.">
+<style>
+:root {
+  --paper: #fcfaf5;
+  --ink: #152c40;
+  --blue: #164c73;
+  --rust: #b5411a;
+  --muted: #4a6070;
+  --rule: #d3d5d0;
+  --serif: Baskerville, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 5svh, 80px) 5vw;
+  text-align: center;
+}
+h1, h2, p, figure { margin: 0 }
+h1 {
+  font: 400 clamp(44px, min(6.6vw, 9.5svh), 100px)/1.04 var(--serif);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+h1 em { font-weight: 400; color: var(--blue) }
+.author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(12px, 1.8svh, 22px);
+  gap: 18px;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.author::before, .author::after {
+  content: "";
+  height: 1px;
+  width: 38px;
+  background: #c17b58;
+}
+.question {
+  margin: clamp(19px, 3.2svh, 40px) auto 0;
+  font: 400 clamp(20px, min(1.95vw, 3.1svh), 30px)/1.3 var(--serif);
+  text-wrap: balance;
+  color: #2c4354;
+}
+figure { width: 100%; margin-top: clamp(19px, 3.3svh, 40px) }
+.map {
+  display: block;
+  width: min(100%, 106svh, 1110px);
+  margin: auto;
+}
+img { display: block; width: 100%; height: auto; mix-blend-mode: multiply }
+figcaption {
+  max-width: 90ch;
+  margin: clamp(10px, 1.45svh, 18px) auto 0;
+  line-height: 1.55;
+  font-size: clamp(14px, 1.08vw, 16px);
+  color: var(--muted);
+  text-wrap: balance;
+}
+figcaption span { display: inline-block; max-width: 100% }
+figcaption em { font: italic 1.14em var(--serif) }
+a, button { color: inherit; text-decoration: none }
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 5px;
+}
+nav {
+  margin-top: clamp(23px, 3.85svh, 48px);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 58px);
+  color: var(--blue);
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 500;
+}
+nav a, nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  gap: 11px;
+  white-space: nowrap;
+  transition: color .14s, background-color .14s;
+}
+nav .primary {
+  background: var(--blue);
+  color: white;
+  padding: 12px 23px;
+  border-radius: 5px;
+}
+nav svg {
+  width: 1.1em; height: 1.1em;
+  stroke-width: 1.6; stroke: currentColor;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+nav a:hover, nav button:hover, dialog a:hover, .close:hover { color: var(--rust) }
+nav .primary:hover { color: white; background: #0c3655 }
+dialog {
+  width: min(520px, 92vw);
+  max-height: 88svh;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 15px 70px #112c4530;
+}
+dialog::backdrop { background: #152c4054 }
+dialog h2 { font: 400 36px/1.1 var(--serif); letter-spacing: -.02em }
+.close { float: right; line-height: 1; font-size: 26px; width: 32px; height: 32px }
+dialog p { color: var(--muted); font-size: 15px; margin: 16px 0 }
+dialog a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px }
+.sources { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 20px 0 }
+.sources a { padding: 10px 0; border-top: 1px solid var(--rule); text-decoration: none }
+dialog p:last-child { margin-bottom: 0; font-size: 14px }
+@media (max-width: 700px) {
+  main { padding-inline: 5vw }
+  h1 { font-size: 10.1vw }
+  .author { font-size: 11px; gap: 13px }
+  .question { max-width: 30ch; font-size: clamp(20px, 4.7vw, 24px) }
+  figcaption { max-width: 52ch; font-size: 14px }
+  nav { flex-wrap: wrap; justify-content: center; gap: 11px 26px }
+  nav a, nav button { gap: 7px }
+}
+@media (max-width: 560px) {
+  h1 { font-size: clamp(48px, 13vw, 67px); line-height: .98 }
+  h1 em { display: block; font-size: 1.17em }
+  .author { margin-top: 21px }
+  .question { max-width: 31ch; line-height: 1.25 }
+  figure { margin-top: 32px }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px }
+  nav .primary { grid-column: 1/-1; justify-self: center }
+  nav a, nav button { font-size: 15px }
+  .sources { font-size: 14px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Exploring the <em>Mathome</em></h1>
+    <p class="author">Piero D’Ancona</p>
+    <p class="question">If mathematics could develop on its own, what would mathematicians explore?</p>
+  </header>
+  <figure>
+    <a class="map" href="explore.html" aria-label="Open the interactive spectral atlas of mathlib">
+      <img src="figures/figure-1.png" width="1300" height="580"
+           alt="A blue cloud of theorems with category theory extending to the right in red. Five theorems on upper semicontinuity almost coincide in the small circle.">
+    </a>
+    <figcaption><span>A map of 134,036 theorems in <em>mathlib</em>.</span> <span>Two theorems are linked if a proof uses both.</span></figcaption>
+  </figure>
+  <nav aria-label="Explore the project">
+    <a class="primary" href="explore.html">Explore the atlas
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+    </a>
+    <a href="https://github.com/pierodancona/mathome">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM11 2v5h5M7 10h6m-6 4h6"/></svg>
+      GitHub
+    </a>
+    <button id="sources" aria-haspopup="dialog">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5-4 5 4 5m10-10 4 5-4 5M12 2 8 18"/></svg>
+      Code and data
+    </button>
+  </nav>
+</main>
+<dialog id="resources" aria-labelledby="heading">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="heading">Code and data</h2>
+  <p>The experiments in Section 4 use 277,134 theorem declarations from <em>mathlib</em> 4.37.1. The atlas shows the largest connected component of each graph.</p>
+  <p><a href="https://github.com/pierodancona/mathome/archive/refs/heads/main.zip">Download code and data</a> (ZIP, about 54 MB)</p>
+  <div class="sources">
+    <a href="https://github.com/pierodancona/mathome#reproduction">Reproduction guide</a>
+    <a href="https://github.com/pierodancona/mathome/blob/main/METHODS.md">Methods</a>
+    <a href="https://github.com/pierodancona/mathome/tree/main/experiments">Python code</a>
+    <a href="https://github.com/pierodancona/mathome/tree/main/lean">Lean code</a>
+    <a href="https://github.com/pierodancona/mathome/tree/main/data">Data</a>
+    <a href="https://github.com/pierodancona/mathome/tree/main/results">Results</a>
+  </div>
+  <p>Piero D’Ancona. <em>A spectral atlas of mathlib</em> (2026).<br>
+     DOI 10.5281/zenodo.25639898 (reserved)</p>
+  <p><strong>Development</strong><br>The project was conceived and directed by Piero D’Ancona. All programming, data extraction, numerical computations and development of the interactive atlas were carried out by OpenAI Codex. The experiments were designed and their results interpreted in dialogue with Codex.</p>
+  <p><a href="CITATION.cff" download>Download citation</a> &nbsp;·&nbsp; <a href="https://github.com/pierodancona/mathome/blob/main/NOTICE.md">Credits and licences</a></p>
+</dialog>
+<script>
+  const resources = document.getElementById('resources');
+  document.getElementById('sources').onclick = () => resources.showModal();
+  resources.addEventListener('click', event => {
+    if (event.target !== resources) return;
+    const rect = resources.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) resources.close();
+  });
+</script>
+</body>
+</html>
